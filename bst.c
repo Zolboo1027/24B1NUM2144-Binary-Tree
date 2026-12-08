@@ -36,7 +36,11 @@ void bs_del(BST *ptree, int x)
  */
 int bs_delMin(BST *ptree)
 {
-        // Функцийг хэрэгжүүлнэ үү
+        Elm *m = min_node(ptree->root);
+        int x = m->x;
+        ptree->root = detach_min(ptree->root);
+        free(m);
+        return x;
 }
 
 /*
@@ -44,7 +48,7 @@ int bs_delMin(BST *ptree)
  */
 void bs_inorder(const BST *ptree)
 {
-        // Функцийг хэрэгжүүлнэ үү
+        inorder(ptree->root);
 }
 
 /*
