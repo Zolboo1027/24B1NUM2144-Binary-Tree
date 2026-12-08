@@ -8,7 +8,7 @@
  */
 void bs_put(BST *ptree, int x)
 {
-        // Функцийг хэрэгжүүлнэ үү
+       ptree->root = insert(ptree->root, x);
 }
 
 /*
