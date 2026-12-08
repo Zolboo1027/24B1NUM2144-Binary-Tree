@@ -18,7 +18,7 @@ void bs_put(BST *ptree, int x)
  */
 Elm *bs_get(const BST *ptree, int x)
 {
-        // Функцийг хэрэгжүүлнэ үү
+        return find(ptree->root, x);
 }
 
 /*
@@ -27,7 +27,7 @@ Elm *bs_get(const BST *ptree, int x)
  */
 void bs_del(BST *ptree, int x)
 {
-        // Функцийг хэрэгжүүлнэ үү
+        ptree->root = delete_node(ptree->root, x);
 }
 
 /*
