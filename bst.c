@@ -183,7 +183,8 @@ int bs_rank(const BST *ptree, int x)
  */
 int bs_size(const BST *ptree, int x)
 {
-        // Функцийг хэрэгжүүлнэ үү
+        Elm *p = find(ptree->root, x);
+        return p ? p->len : -1;
 }
 
 /*
@@ -192,7 +193,18 @@ int bs_size(const BST *ptree, int x)
  */
 Elm *bs_floor(const BST *ptree, int x)
 {
-        // Функцийг хэрэгжүүлнэ үү
+        Elm *p = ptree->root, *best = NULL;
+        while (p != NULL) {
+                if (x == p->x)
+                        return p;
+                if (x < p->x)
+                        p = p->L;
+                else {
+                        best = p;
+                        p = p->R;
+                }
+        }
+        return best;
 }
 
 /*
@@ -201,7 +213,18 @@ Elm *bs_floor(const BST *ptree, int x)
  */
 Elm *bs_ceiling(const BST *ptree, int x)
 {
-        // Функцийг хэрэгжүүлнэ үү
+        Elm *p = ptree->root, *best = NULL;
+        while (p != NULL) {
+                if (x == p->x)
+                        return p;
+                if (x > p->x)
+                        p = p->R;
+                else {
+                        best = p;
+                        p = p->L;
+                }
+        }
+        return best;
 }
 
 /*
@@ -210,5 +233,6 @@ Elm *bs_ceiling(const BST *ptree, int x)
  */
 int bs_height(const BST *ptree, int x)
 {
-        // Функцийг хэрэгжүүлнэ үү
+        Elm *p = find(ptree->root, x);
+        return p ? p->height : -1;
 }
